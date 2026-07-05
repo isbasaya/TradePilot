@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system: "Cargo Manifest" — ink on paper, signal-amber stamps.
+ * Grounded in the product domain (customs stamps, shipping manifests,
+ * departure boards) rather than a default SaaS palette. See
+ * docs/DESIGN.md for product framing; this file is the visual identity.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono-tech);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Sharp, stamped-document corners — not soft rounded SaaS cards. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --ink: oklch(0.18 0.03 252);
+  --paper: oklch(0.96 0.012 78);
+  --signal: oklch(0.72 0.17 53);
+  --signal-foreground: oklch(0.18 0.03 252);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.995 0.004 78);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.995 0.004 78);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.91 0.014 78);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.91 0.014 78);
+  --muted-foreground: oklch(0.42 0.02 255);
+  --accent: var(--signal);
+  --accent-foreground: var(--signal-foreground);
+  --destructive: oklch(0.5 0.2 25);
+  --border: oklch(0.18 0.03 252 / 22%);
+  --input: oklch(0.18 0.03 252 / 30%);
+  --ring: var(--signal);
+  --chart-1: oklch(0.72 0.17 53);
+  --chart-2: oklch(0.5 0.1 255);
+  --chart-3: oklch(0.6 0.15 160);
+  --chart-4: oklch(0.55 0.18 25);
+  --chart-5: oklch(0.4 0.02 255);
+  --radius: 0.1875rem;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--signal);
+  --sidebar-accent-foreground: var(--signal-foreground);
+  --sidebar-border: oklch(0.18 0.03 252 / 22%);
+  --sidebar-ring: var(--signal);
+}
+
+.dark {
+  --ink: oklch(0.94 0.01 78);
+  --paper: oklch(0.16 0.025 255);
+  --signal: oklch(0.72 0.17 53);
+  --signal-foreground: oklch(0.16 0.025 255);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.2 0.025 255);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.2 0.025 255);
+  --popover-foreground: var(--ink);
+  --primary: var(--signal);
+  --primary-foreground: oklch(0.16 0.025 255);
+  --secondary: oklch(0.26 0.025 255);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.26 0.025 255);
+  --muted-foreground: oklch(0.7 0.015 78);
+  --accent: var(--signal);
+  --accent-foreground: var(--signal-foreground);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(0.94 0.01 78 / 16%);
+  --input: oklch(0.94 0.01 78 / 20%);
+  --ring: var(--signal);
+  --chart-1: oklch(0.72 0.17 53);
+  --chart-2: oklch(0.7 0.1 255);
+  --chart-3: oklch(0.65 0.15 160);
+  --chart-4: oklch(0.65 0.18 25);
+  --chart-5: oklch(0.7 0.02 78);
+  --sidebar: oklch(0.2 0.025 255);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--signal);
+  --sidebar-primary-foreground: oklch(0.16 0.025 255);
+  --sidebar-accent: var(--signal);
+  --sidebar-accent-foreground: var(--signal-foreground);
+  --sidebar-border: oklch(0.94 0.01 78 / 16%);
+  --sidebar-ring: var(--signal);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rule-draw {
+  transform-origin: left;
+  animation: rule-draw 0.8s ease-out both;
+}
